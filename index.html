@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dream Room Companion</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #121218;
+      color: #ffffff;
+      margin: 0;
+      padding: 16px;
+      text-align: center;
+    }
+    .card {
+      background: #1e1e2a;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .avatar-box {
+      font-size: 72px;
+      margin: 10px 0;
+    }
+    .scene-tag {
+      display: inline-block;
+      background: #2f2f42;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    button {
+      background: #5865f2;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:active { opacity: 0.85; }
+    .chat-box {
+      background: #15151f;
+      border-radius: 12px;
+      padding: 12px;
+      min-height: 48px;
+      margin-top: 10px;
+      font-size: 14px;
+      color: #d8d8e8;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="scene-tag" id="sceneLabel">🏠 Living Room • Hanging Out</div>
+    <div class="avatar-box" id="avatarDisplay">🧑🏽‍🎨</div>
+    <h3 id="charName">Alex (Cartoon Partner)</h3>
+    <div class="stats">
+      <div>❤️ Affection: <span id="loveStat">10</span></div>
+      <div>⚡ Energy: <span id="energyStat">100</span></div>
+      <div>🪙 Coins: <span id="coinStat">50</span></div>
+    </div>
+    <div class="chat-box" id="dialogueBox">"Hey! Glad you're home. Want to cook or head out?"</div>
+  </div>
+
+  <div class="card">
+    <h4>Live Together & Dates</h4>
+    <div class="btn-grid">
+      <button onclick="doAction('cook')">🍳 Cook Dinner (+5 ❤️)</button>
+      <button onclick="doAction('cafe')">☕ Café Date (+10 ❤️)</button>
+      <button onclick="doAction('beach')">🏖️ Beach Walk (+12 ❤️)</button>
+      <button onclick="doAction('gift')">🎁 Give Gift (-15 🪙)</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>Customize Cartoon Look</h4>
+    <div class="btn-grid">
+      <button onclick="setAvatar('🧑🏽‍🎨', 'Alex')">Style 1</button>
+      <button onclick="setAvatar('👩🏻‍🎤', 'Maya')">Style 2</button>
+      <button onclick="setAvatar('🧑🏾‍🚀', 'Kai')">Style 3</
